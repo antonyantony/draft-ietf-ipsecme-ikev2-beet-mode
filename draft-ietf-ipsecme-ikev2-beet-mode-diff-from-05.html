@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Diff: draft-ietf-ipsecme-ikev2-beet-mode-05-published.txt - draft-ietf-ipsecme-ikev2-beet-mode-06.txt</title>
+    <style>
+      body {font-family: monospace}
+      table {
+        border-spacing: 0;
+      }
+      td {
+        padding: 0;
+        white-space: pre;
+        vertical-align: top;
+        font-size: 0.86em;
+      }
+      th {
+        padding: 0;
+        text-align: center;
+      }
+      .left { background-color: #EEE; }
+      .right { background-color: #FFF; }
+      .lblock { background-color: #BFB; }
+      .rblock { background-color: #FF8; }
+      .delete { background-color: #ACF; }
+      .insert { background-color: #8FF; }
+      .change { background-color: gray; }
+      .header { background-color: orange; }
+      .w-delete {
+        color: #F00;
+        text-decoration: line-through;
+      }
+      .w-insert {
+        color: #008000;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <table>
+      <tbody>
+        <tr>
+          <td>&nbsp;</td>
+          <th class="header" scope="col">draft-ietf-ipsecme-ikev2-beet-mode-05-published.txt</th>
+          <td>&nbsp;</td>
+          <th class="header" scope="col">draft-ietf-ipsecme-ikev2-beet-mode-06.txt</th>
+        </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">IPSECME Working Group                                          A. Antony
+</td>
+        <td>&nbsp;</td>
+        <td class="right">IPSECME Working Group                                          A. Antony
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">Internet-Draft                                               S. Klassert
+</td>
+        <td>&nbsp;</td>
+        <td class="right">Internet-Draft                                               S. Klassert
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">Intended status: Standards Track                                 secunet
+</td>
+        <td>&nbsp;</td>
+        <td class="right">Intended status: Standards Track                                 secunet
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">Expires: <span class="delete">27 May</span> 2027                                    2<span class="delete">3 Nov</span>ember 2026
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">Expires: <span class="insert">5 June</span> 2027                                    <span class="insert"> </span>2<span class="insert"> Dec</span>ember 2026
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">     IKEv2 negotiation for Bound End-to-End Tunnel (BEET) mode ESP
+</td>
+        <td>&nbsp;</td>
+        <td class="right">     IKEv2 negotiation for Bound End-to-End Tunnel (BEET) mode ESP
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">                 draft-ietf-ipsecme-ikev2-beet-mode-0<span class="delete">5</span>
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">                 draft-ietf-ipsecme-ikev2-beet-mode-0<span class="insert">6</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">Abstract
+</td>
+        <td>&nbsp;</td>
+        <td class="right">Abstract
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   This document specifies a new Notify Message Status Type for the
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   This document specifies a new Notify Message Status Type for the
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Internet Key Exchange Protocol Version 2 (IKEv2), to negotiate IPsec
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Internet Key Exchange Protocol Version 2 (IKEv2), to negotiate IPsec
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   ESP Bound End-to-End Tunnel (BEET) mode.  BEET mode combines the
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   ESP Bound End-to-End Tunnel (BEET) mode.  BEET mode combines the
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   benefits of tunnel mode with reduced overhead, making it suitable for
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   benefits of tunnel mode with reduced overhead, making it suitable for
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   applications requiring minimalistic end-to-end tunnels and multi-
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   applications requiring minimalistic end-to-end tunnels and multi-
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">&nbsp;</td>
+        <td>&nbsp;</td>
+        <td class="right">&nbsp;</td>
+      </tr>
+      <tr id="context-0">
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-0">
+           <small>Skipping</small>
+          </a>
+        </th>
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-0">
+           <small>Skipping</small>
+          </a>
+        </th>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   working documents as Internet-Drafts.  The list of current Internet-
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   working documents as Internet-Drafts.  The list of current Internet-
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Drafts is at https://datatracker.ietf.org/drafts/current/.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Drafts is at https://datatracker.ietf.org/drafts/current/.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Internet-Drafts are draft documents valid for a maximum of six months
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Internet-Drafts are draft documents valid for a maximum of six months
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   and may be updated, replaced, or obsoleted by other documents at any
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   and may be updated, replaced, or obsoleted by other documents at any
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   time.  It is inappropriate to use Internet-Drafts as reference
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   time.  It is inappropriate to use Internet-Drafts as reference
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   material or to cite them other than as &quot;work in progress.&quot;
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   material or to cite them other than as &quot;work in progress.&quot;
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   This Internet-Draft will expire on <span class="delete">27 May</span> 2027.
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   This Internet-Draft will expire on <span class="insert">5 June</span> 2027.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">Copyright Notice
+</td>
+        <td>&nbsp;</td>
+        <td class="right">Copyright Notice
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Copyright (c) 2026 IETF Trust and the persons identified as the
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Copyright (c) 2026 IETF Trust and the persons identified as the
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   document authors.  All rights reserved.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   document authors.  All rights reserved.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   This document is subject to BCP 78 and the IETF Trust&#x27;s Legal
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   This document is subject to BCP 78 and the IETF Trust&#x27;s Legal
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Provisions Relating to IETF Documents (https://trustee.ietf.org/
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Provisions Relating to IETF Documents (https://trustee.ietf.org/
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   license-info) in effect on the date of publication of this document.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   license-info) in effect on the date of publication of this document.
+</td>
+      </tr>
+      </tbody>
+    </table></body>
+</html>
