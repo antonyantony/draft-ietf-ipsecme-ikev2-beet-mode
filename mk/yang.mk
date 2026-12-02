@@ -10,16 +10,20 @@ PBASE := publish/$(BASE)-$(VERSION)
 VBASE := draft/$(BASE)-$(VERSION)
 LBASE := draft/$(BASE)-latest
 SHELL := /bin/bash
-MAIN_BRANCH ?= main #older repos set to master
+# older repos may set to master.  set it in you Makefile
+MAIN_BRANCH ?= main
 PUSH_TO_REMOTE ?= origin
 
 # If you have docker you can avoid having to install anything by leaving this.
 ifeq ($(CIRCLECI),)
 export DOCKRUN ?= docker run --user $(shell id -u) --network=host -v $$(pwd):/work labn/org-rfc
 endif
-EMACSCMD := $(DOCKRUN) emacs -Q --batch --debug-init --eval '(setq-default indent-tabs-mode nil)' --eval '(setq org-confirm-babel-evaluate nil)' -l ./ox-rfc.el
-
-BRANCH_EXISTS := $(shell git rev-parse --verify $(MAIN_BRANCH) 2>/dev/null)
+EMACSCMD := $(DOCKRUN) emacs -Q --batch --debug-init \
+    --eval '(setq-default indent-tabs-mode nil)' \
+    --eval '(setq org-confirm-babel-evaluate nil)' \
+    -l ./ox-rfc.el \
+    --eval '(setq ox-rfc-ref-rfc-url-directory "https://bib.ietf.org/public/rfc/bibxml/")' \
+    --eval '(setq ox-rfc-ref-draft-url-directory "https://bib.ietf.org/public/rfc/bibxml-ids/")'
 
 all: $(LBASE).xml $(LBASE).txt $(LBASE).html # $(LBASE).pdf
 
@@ -38,12 +42,9 @@ else
 		git push $(PUSH_TO_REMOTE) -f --tags
 endif
 
-
 .PHONY: main-branch-check
 main-branch-check:
-ifeq ($(BRANCH_EXISTS),)
-    $(error Branch '$(MAIN_BRANCH)' does not exist. Exiting.)
-endif
+	@git rev-parse --verify $(MAIN_BRANCH) >/dev/null 2>&1 || { echo "Branch '$(MAIN_BRANCH)' does not exist. Exiting."; exit 1; }
 
 .PHONY: publish
 publish: main-branch-check git-clean-check $(VBASE).xml $(VBASE).txt $(VBASE).html
@@ -70,10 +71,36 @@ publish: main-branch-check git-clean-check $(VBASE).xml $(VBASE).txt $(VBASE).ht
 #	git tag -a -f -m "yank.mk publish-$(SBASE)-$(VERSION) update" publish-$(SBASE)-$(VERSION)
 #	sed -i -e 's/\#+RFC_VERSION: *\([0-9]*\)/\#+RFC_VERSION: $(VERSION)/' $(ORG)
 
+BIBXML_CACHE  ?= /tmp/.ox-rfc-ref-cache
+BIBXML_STAMP  := $(BIBXML_CACHE)/.$(BASE)-ok
+BIBXML_RFCS   := $(shell grep -oE '\[\[RFC[0-9]+\]\]' $(ORG) | sed -E 's/\[\[RFC([0-9]+)\]\]/\1/' | sort -u | tr '\n' ' ')
+BIBXML_IDS    := $(shell grep -oE '\[\[I-D\.[^]]+\]\]' $(ORG) | sed -E 's/\[\[I-D\.([^]]+)\]\]/\1/' | sort -u | tr '\n' ' ')
+
+$(BIBXML_STAMP):
+	@mkdir -p $(BIBXML_CACHE)
+	@for rfc in $(BIBXML_RFCS); do \
+		f=$(BIBXML_CACHE)/reference.RFC.$$rfc.xml; \
+		if [ ! -s $$f ] || head -1 $$f | grep -qi '<html\|<!doctype'; then \
+			echo "  Fetching RFC$$rfc..."; \
+			curl -sSf https://bib.ietf.org/public/rfc/bibxml/reference.RFC.$$rfc.xml -o $$f; \
+		fi; \
+	done
+	@for id in $(BIBXML_IDS); do \
+		f=$(BIBXML_CACHE)/reference.I-D.$$id.xml; \
+		if [ ! -s $$f ] || head -1 $$f | grep -qi '<html\|<!doctype'; then \
+			echo "  Fetching I-D.$$id..."; \
+			curl -sSf https://bib.ietf.org/public/rfc/bibxml-ids/reference.I-D.$$id.xml -o $$f || true; \
+		fi; \
+	done
+	@touch $(BIBXML_STAMP)
+
+.PHONY: bibxml-cache
+bibxml-cache: $(BIBXML_STAMP)
+
 draft:
 	mkdir -p draft
 
-$(VBASE).xml: $(ORG) ox-rfc.el test
+$(VBASE).xml: $(ORG) ox-rfc.el $(BIBXML_STAMP) test
 	mkdir -p draft
 	$(EMACSCMD) $< -f ox-rfc-export-to-xml
 	mv $(BASE).xml $@
@@ -95,8 +122,18 @@ $(LBASE).%: $(VBASE).%
 # ------------
 
 idnits: $(VBASE).txt
-	if [ ! -e idnits ]; then curl -fLO 'http://tools.ietf.org/tools/idnits/idnits'; chmod 755 idnits; fi
+	if [ ! -e idnits ]; then curl -fLo idnits 'https://raw.githubusercontent.com/ietf-tools/idnits/main/idnits'; chmod 755 idnits; fi
 	./idnits --verbose $<
+
+.PHONY: iddiff
+iddiff: $(VBASE).txt
+	@mkdir -p draft
+	@pubversion="$$(curl -s https://datatracker.ietf.org/api/v1/doc/document/$(BASE)/ | sed -n 's/.*"rev": "\([0-9]*\)".*/\1/p')"; \
+	if [ -z "$$pubversion" ]; then echo "Could not determine last published version of $(BASE) on datatracker"; exit 1; fi; \
+	echo "Comparing editor's copy -$(VERSION) against published -$$pubversion"; \
+	curl -fLo draft/$(BASE)-$$pubversion-published.txt https://www.ietf.org/archive/id/$(BASE)-$$pubversion.txt; \
+	iddiff draft/$(BASE)-$$pubversion-published.txt $(VBASE).txt > draft/$(BASE)-diff-from-$$pubversion.html; \
+	echo "Diff written to draft/$(BASE)-diff-from-$$pubversion.html"
 
 # -----
 # Tools

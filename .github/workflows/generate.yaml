@@ -26,25 +26,42 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y build-essential git emacs python3-pip pandoc
-        sudo pip install xml2rfc
+        sudo pip install xml2rfc iddiff
 
     - name: Generate Draft in html txt and xml from org
       run: make
+
+    - name: Diff against last published Datatracker version
+      continue-on-error: true
+      run: |
+        make iddiff
+        {
+          echo "### Diff vs last published Datatracker version"
+          echo "See the \`draft-*-diff-from-*.html\` file in this run's build artifact."
+        } >> "$GITHUB_STEP_SUMMARY"
 
     - name: Prepare Deployment Directory
       run: |
         mkdir -p deploy
         cp draft/draft-*latest*.html draft/draft-*latest*.txt deploy/
-        cp README.org deploy/  # Optional
+        cp draft/draft-*-diff-from-*.html deploy/ 2>/dev/null || true
+        cp README.org deploy/
 
     - name: "Convert README.org to index.html : optional step"
       run: pandoc README.org -o deploy/index.html
 
-    - name: Replace hostname with this repo hostname
+    - name: Point README links at this repo's Pages site
       run: |
-        USERNAME=$(echo $GITHUB_REPOSITORY | cut -d'/' -f1)
-        REPO_NAME=$(echo $GITHUB_REPOSITORY | cut -d'/' -f2)
-        sed -i "s|antonyantony.github.io/beet|$USERNAME.github.io/$REPO_NAME|g" deploy/index.html
+        USERNAME=${GITHUB_REPOSITORY%%/*}
+        REPO_NAME=${GITHUB_REPOSITORY##*/}
+        # Rewrite links to a draft built here; links to other drafts are left alone.
+        for f in deploy/draft-*-latest.*; do
+          b=$(basename "$f")
+          # Placeholder DRAFT_NAME -> real draft name (no-op once README has it)
+          sed -i "s#DRAFT_NAME#${b%-latest.*}#g" deploy/index.html
+          sed -i -E "s#https://[^/]+\.github\.io/[^/]+/$b#https://$USERNAME.github.io/$REPO_NAME/$b#g" deploy/index.html
+          sed -i -E "s#https://raw\.githubusercontent\.com/[^/]+/[^/]+/refs/heads/gh-pages/$b#https://raw.githubusercontent.com/$USERNAME/$REPO_NAME/refs/heads/gh-pages/$b#g" deploy/index.html
+        done
 
     - name: "Archive Built Drafts : Optional step"
       uses: actions/upload-artifact@v4
@@ -52,6 +69,7 @@ jobs:
         path: |
           deploy/draft-*latest*.html
           deploy/draft-*latest*.txt
+          deploy/draft-*-diff-from-*.html
           deploy/index.html
 
     - name: "Verify Draft and Deploy Directory After make : optional step"
@@ -62,6 +80,7 @@ jobs:
         ls -l deploy
 
     - name: Deploy to GitHub Pages
+      if: github.event_name == 'push'
       uses: peaceiris/actions-gh-pages@v4
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
