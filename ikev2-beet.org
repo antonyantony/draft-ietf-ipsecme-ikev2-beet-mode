@@ -84,6 +84,9 @@ all capitals, as shown here.
 
 
 * IKEv2 Negotiation
+:PROPERTIES:
+:CUSTOM_ID: negotiation
+:END:
 
 When negotiating a Child SA using IKEv2, the new "USE_BEET_MODE"
 Notify Message Status Type is used to negotiate BEET mode for the
@@ -97,17 +100,20 @@ exchanges to create a new Child SA. If the request is accepted, the
 response MUST also include a USE_BEET_MODE Notify Message Status
 Type. If the responder declines and does not include the USE_BEET_MODE
 notification in the response, the Child SA will be established in
-Tunnel mode. If Tunnel mode is unacceptable to the initiator, the
-initiator MUST delete the Child SA via a subsequent INFORMATIONAL
-exchange with a Delete payload, as specified in [[RFC7296]].
+Tunnel mode.
 
-A responder for which Tunnel mode is not an acceptable fallback for
-this Child SA MAY, during a CREATE_CHILD_SA exchange, instead reject
-the request by returning a NO_PROPOSAL_CHOSEN notification, in which
-case no Child SA is created. During the IKE_AUTH exchange, the
-responder SHOULD instead follow the Tunnel-mode fallback described
-above, since rejecting the Child SA via NO_PROPOSAL_CHOSEN would
-leave the IKE SA established without any Child SA.
+A responder that only accepts BEET mode for this Child SA MAY reject
+the request with a NO_PROPOSAL_CHOSEN notification, in either the
+IKE_AUTH or the CREATE_CHILD_SA exchange, in which case no Child SA
+is created. Error handling for a Child SA that is rejected during
+IKE_AUTH is described in Section 2.21.2 of [[RFC7296]].
+
+Changing the mode is not allowed when rekeying a Child SA. An
+initiator rekeying a BEET Child SA MUST include USE_BEET_MODE, and an
+initiator rekeying a Child SA that does not use BEET mode MUST NOT
+include it. If the response establishes a Child SA in a different
+mode, the initiator MUST delete the new Child SA without using it.
+The existing Child SA remains in use until it is replaced or expires.
 
 When rekeying a Child SA that was established with BEET mode, the TSi
 and TSr of the replacement Child SA MUST be identical to those of the
@@ -115,32 +121,33 @@ Child SA being replaced, since the inner addresses bound to a BEET
 mode Security Association are fixed for its lifetime
 [[I-D.ietf-ipsecme-rfc7402-beet-update]].
 
-The USE_BEET_MODE notification MUST NOT be combined with other Child
-SA mode notifications, such as USE_TRANSPORT_MODE or USE_AGGFRAG
-[[RFC9347]], in the same request. As BEET mode is currently specified
+An initiator requesting BEET mode MUST include only the
+USE_BEET_MODE notification and MUST NOT include any other Child SA
+mode notification, such as USE_TRANSPORT_MODE or USE_AGGFRAG
+[[RFC9347]], in the same request. BEET mode is currently specified
 only in terms of Tunnel mode Security Association and Traffic
-Selector semantics [[I-D.ietf-ipsecme-rfc7402-beet-update]], its
+Selector semantics [[I-D.ietf-ipsecme-rfc7402-beet-update]], so its
 interaction with these other modes is not defined.
 
-If a responder nonetheless receives a request containing the
-USE_BEET_MODE notification together with one or more other Child SA
-mode notifications, it MUST select at most one of these notifications,
-or none of them -- in which case the Child SA is established in Tunnel
-mode -- and include only that single notification, if any, in its
-response.
+The initiator MUST delete the Child SA, using an INFORMATIONAL
+exchange with a Delete payload as specified in [[RFC7296]], if the
+response omits USE_BEET_MODE and Tunnel mode is unacceptable to the
+initiator, or if the response includes USE_BEET_MODE together with any
+other Child SA mode notification. In the second case the initiator
+cannot tell which mode the responder selected, so the response is
+invalid.
 
-If, contrary to the above, the response includes the USE_BEET_MODE
-notification together with any other Child SA mode notification, the
-response is ambiguous as to which mode the responder has selected;
-the initiator MUST treat the response as invalid and MUST delete the Child SA. In either case --
-whether the responder omitted USE_BEET_MODE (resulting in Tunnel
-mode, as described above) or returned such an ambiguous response --
-the initiator can determine acceptability immediately upon processing
-the response. It MAY therefore delete the Child SA without first
-installing it.
+The initiator can decide this as soon as it processes the response. It
+MAY therefore delete the Child SA without first installing it. An
+initiator that is required to delete the Child SA MUST NOT send
+traffic on it and MUST discard any inbound traffic received on it
+until it is deleted.
 
 
 ** Traffic Selectors
+:PROPERTIES:
+:CUSTOM_ID: traffic-selectors
+:END:
 
 A BEET mode Security Association binds the Child SA to a single,
 fixed pair of inner addresses for its lifetime
@@ -170,8 +177,8 @@ responder's policy as described above).
 The initiator MUST verify that, when the response includes the
 USE_BEET_MODE notification, the TSi and TSr returned in the response
 each specify a single IP address. If they do not, the response is
-invalid; as with an ambiguous USE_BEET_MODE response described above,
-the initiator MUST delete the Child SA.
+invalid and the initiator MUST delete the Child SA, as described in
+[[#negotiation]].
 
 A MOBIKE [[RFC4555]] address update for the IKE SA and its Child SAs
 changes only the outer addresses used to reach the peer. The TSi and
@@ -184,8 +191,8 @@ of it.
 
 The USE_BEET_MODE Notify Message Status Type uses the Notify Payload
 format defined in Section 3.10 of [[RFC7296]]. The Protocol ID and
-SPI Size fields MUST be set to 0 and MUST be ignored if not 0. The notification
-carries no Notification Data.
+SPI Size fields MUST be set to 0 and MUST be ignored if not 0.
+The notification carries no Notification Data.
 
 
 * IANA Considerations
@@ -216,9 +223,10 @@ There are no known new vulnerabilities that the addition of the BEET
 mode to IKEv2 would create.
 
 An initiator whose USE_BEET_MODE request repeatedly results in a
-response it must reject, as described in Section 2, SHOULD NOT retry
-the request indefinitely, to avoid Child SA creation and deletion
-churn with that peer.
+response it must reject, as described in [[#negotiation]] or
+[[#traffic-selectors]], SHOULD limit the number of retries and back
+off between them, to avoid Child SA creation and deletion churn with
+that peer.
 
 Falling back to Tunnel mode when USE_BEET_MODE is not negotiated is
 functionally complete in most deployments, at the cost of the
@@ -299,6 +307,9 @@ We extend our sincere gratitude to the authors and contributors who
 contributed to the standardization of BEET mode. Their insights and
 dedication have significantly influenced our work, as well as their
 contributions to the implementation of BEET mode many years ago.
+
+The authors thank Derrell Piper for the Security Directorate early
+review and Valery Smyslov for his feedback.
 
 
 * Normative References
