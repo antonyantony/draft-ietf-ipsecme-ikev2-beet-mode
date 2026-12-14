@@ -3,7 +3,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>Diff: draft-ietf-ipsecme-ikev2-beet-mode-05-published.txt - draft-ietf-ipsecme-ikev2-beet-mode-06.txt</title>
+    <title>Diff: draft-ietf-ipsecme-ikev2-beet-mode-05-published.txt - draft-ietf-ipsecme-ikev2-beet-mode-07.txt</title>
     <style>
       body {font-family: monospace}
       table {
@@ -44,7 +44,7 @@
           <td>&nbsp;</td>
           <th class="header" scope="col">draft-ietf-ipsecme-ikev2-beet-mode-05-published.txt</th>
           <td>&nbsp;</td>
-          <th class="header" scope="col">draft-ietf-ipsecme-ikev2-beet-mode-06.txt</th>
+          <th class="header" scope="col">draft-ietf-ipsecme-ikev2-beet-mode-07.txt</th>
         </tr>
       <tr>
         <td>&nbsp;</td>
@@ -104,10 +104,10 @@
       </tr>
       <tr>
         <td>&nbsp;</td>
-        <td class="lblock">Expires: <span class="delete">27 May</span> 2027                                    2<span class="delete">3 Nov</span>ember 2026
+        <td class="lblock">Expires: <span class="delete">2</span>7 <span class="delete">May</span> 2027                                   <span class="delete"> 23 Nov</span>ember 2026
 </td>
         <td>&nbsp;</td>
-        <td class="rblock">Expires: <span class="insert">5 June</span> 2027                                    <span class="insert"> </span>2<span class="insert"> Dec</span>ember 2026
+        <td class="rblock">Expires: <span class="insert">1</span>7 <span class="insert">June</span> 2027                                   <span class="insert">14 Dec</span>ember 2026
 </td>
       </tr>
       <tr>
@@ -139,7 +139,7 @@
         <td class="lblock">                 draft-ietf-ipsecme-ikev2-beet-mode-0<span class="delete">5</span>
 </td>
         <td>&nbsp;</td>
-        <td class="rblock">                 draft-ietf-ipsecme-ikev2-beet-mode-0<span class="insert">6</span>
+        <td class="rblock">                 draft-ietf-ipsecme-ikev2-beet-mode-0<span class="insert">7</span>
 </td>
       </tr>
       <tr>
@@ -292,10 +292,10 @@
       </tr>
       <tr>
         <td>&nbsp;</td>
-        <td class="lblock">   This Internet-Draft will expire on <span class="delete">27 May</span> 2027.
+        <td class="lblock">   This Internet-Draft will expire on <span class="delete">2</span>7 <span class="delete">May</span> 2027.
 </td>
         <td>&nbsp;</td>
-        <td class="rblock">   This Internet-Draft will expire on <span class="insert">5 June</span> 2027.
+        <td class="rblock">   This Internet-Draft will expire on <span class="insert">1</span>7 <span class="insert">June</span> 2027.
 </td>
       </tr>
       <tr>
@@ -360,6 +360,1635 @@
 </td>
         <td>&nbsp;</td>
         <td class="right">   license-info) in effect on the date of publication of this document.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">&nbsp;</td>
+        <td>&nbsp;</td>
+        <td class="right">&nbsp;</td>
+      </tr>
+      <tr id="context-1">
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-1">
+           <small>Skipping</small>
+          </a>
+        </th>
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-1">
+           <small>Skipping</small>
+          </a>
+        </th>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   2
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   2
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">     1.1.  Background  . . . . . . . . . . . . . . . . . . . . . . .   3
+</td>
+        <td>&nbsp;</td>
+        <td class="right">     1.1.  Background  . . . . . . . . . . . . . . . . . . . . . . .   3
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">     1.2.  Requirements Language . . . . . . . . . . . . . . . . . .   3
+</td>
+        <td>&nbsp;</td>
+        <td class="right">     1.2.  Requirements Language . . . . . . . . . . . . . . . . . .   3
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   2.  IKEv2 Negotiation . . . . . . . . . . . . . . . . . . . . . .   3
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   2.  IKEv2 Negotiation . . . . . . . . . . . . . . . . . . . . . .   3
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">     2.1.  Traffic Selectors . . . . . . . . . . . . . . . . . . . .   4
+</td>
+        <td>&nbsp;</td>
+        <td class="right">     2.1.  Traffic Selectors . . . . . . . . . . . . . . . . . . . .   4
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">     2.2.  USE_BEET_MODE Notify Message Payload  . . . . . . . . . .   5
+</td>
+        <td>&nbsp;</td>
+        <td class="right">     2.2.  USE_BEET_MODE Notify Message Payload  . . . . . . . . . .   5
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   3.  IANA Considerations . . . . . . . . . . . . . . . . . . . . .   5
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   3.  IANA Considerations . . . . . . . . . . . . . . . . . . . . .   5
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   4.  Security Considerations . . . . . . . . . . . . . . . . . . .   <span class="delete">6</span>
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   4.  Security Considerations . . . . . . . . . . . . . . . . . . .   <span class="insert">5</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   5.  Implementation Status . . . . . . . . . . . . . . . . . . . .   6
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   5.  Implementation Status . . . . . . . . . . . . . . . . . . . .   6
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">     5.1.  Linux XFRM  . . . . . . . . . . . . . . . . . . . . . . .   7
+</td>
+        <td>&nbsp;</td>
+        <td class="right">     5.1.  Linux XFRM  . . . . . . . . . . . . . . . . . . . . . . .   7
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">     5.2.  strongSwan  . . . . . . . . . . . . . . . . . . . . . . .   7
+</td>
+        <td>&nbsp;</td>
+        <td class="right">     5.2.  strongSwan  . . . . . . . . . . . . . . . . . . . . . . .   7
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   6.  Acknowledgments . . . . . . . . . . . . . . . . . . . . . . .   8
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   6.  Acknowledgments . . . . . . . . . . . . . . . . . . . . . . .   8
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   7.  Normative References  . . . . . . . . . . . . . . . . . . . .   8
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   7.  Normative References  . . . . . . . . . . . . . . . . . . . .   8
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   8.  Informative References  . . . . . . . . . . . . . . . . . . .   8
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   8.  Informative References  . . . . . . . . . . . . . . . . . . .   8
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Authors&#x27; Addresses  . . . . . . . . . . . . . . . . . . . . . . .   9
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Authors&#x27; Addresses  . . . . . . . . . . . . . . . . . . . . . . .   9
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">&nbsp;</td>
+        <td>&nbsp;</td>
+        <td class="right">&nbsp;</td>
+      </tr>
+      <tr id="context-2">
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-2">
+           <small>Skipping</small>
+          </a>
+        </th>
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-2">
+           <small>Skipping</small>
+          </a>
+        </th>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   To request a BEET-mode SA on the Child SA pair, the initiator MUST
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   To request a BEET-mode SA on the Child SA pair, the initiator MUST
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   include the USE_BEET_MODE Notify Message Status Type when requesting
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   include the USE_BEET_MODE Notify Message Status Type when requesting
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   a new Child SA, either during the IKE_AUTH or the CREATE_CHILD_SA
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   a new Child SA, either during the IKE_AUTH or the CREATE_CHILD_SA
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   exchanges to create a new Child SA.  If the request is accepted, the
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   exchanges to create a new Child SA.  If the request is accepted, the
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   response MUST also include a USE_BEET_MODE Notify Message Status
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   response MUST also include a USE_BEET_MODE Notify Message Status
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Type.  If the responder declines and does not include the
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Type.  If the responder declines and does not include the
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   USE_BEET_MODE notification in the response, the Child SA will be
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   USE_BEET_MODE notification in the response, the Child SA will be
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   established in Tunnel mode.  If Tunnel mode is unacceptable to the
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   established in Tunnel mode.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   initiator, the initiator MUST delete the Child SA via a subsequent
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   INFORMATIONAL exchange with a Delete payload, as specified in
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   A responder that only accepts BEET mode for this Child SA MAY reject
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   [RFC7296].
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   A responder for which Tunnel mode is not an acceptable fallback for
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   this Child SA MAY, during a CREATE_CHILD_SA exchange, instead reject
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   the request <span class="delete">by re</span>t<span class="delete">urning</span> a NO_PROPOSAL_CHOSEN notification, in <span class="delete">w</span>h<span class="delete">ic</span>h
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   the request <span class="insert">wi</span>t<span class="insert">h</span> a NO_PROPOSAL_CHOSEN notification, in <span class="insert">eit</span>h<span class="insert">er t</span>h<span class="insert">e</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   case no Child SA is created.  During the IKE_AUTH exchange, the
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   IKE_AUTH or the CREATE_CHILD_SA exchange, in which case no Child SA
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   responder SHOULD instead follow the Tunnel-mode fallback described
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   is created.  Error handling for a Child SA that is rejected during
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   above, since rejecting the Child SA via NO_PROPOSAL_CHOSEN would
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   IKE_AUTH is described in Section 2.21.2 of [RFC7296].
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   leave the IKE SA established without any Child SA.
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Changing the mode is not allowed when rekeying a Child SA.  An
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   initiator rekeying a BEET Child SA MUST include USE_BEET_MODE, and an
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   initiator rekeying a Child SA that does not use BEET mode MUST NOT
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   include it.  If the response establishes a Child SA in a different
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   mode, the initiator MUST delete the new Child SA without using it.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   The existing Child SA remains in use until it is replaced or expires.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   When rekeying a Child SA that was established with BEET mode, the TSi
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   When rekeying a Child SA that was established with BEET mode, the TSi
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   and TSr of the replacement Child SA MUST be identical to those of the
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   and TSr of the replacement Child SA MUST be identical to those of the
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Child SA being replaced, since the inner addresses bound to a BEET
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Child SA being replaced, since the inner addresses bound to a BEET
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   mode Security Association are fixed for its lifetime
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   mode Security Association are fixed for its lifetime
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   [I-D.ietf-ipsecme-rfc7402-beet-update].
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   [I-D.ietf-ipsecme-rfc7402-beet-update].
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   The USE_BEET_MODE notification MUST NOT be combined with other Child
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   An initiator requesting BEET mode MUST include only the USE_BEET_MODE
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   notification and MUST NOT include any other Child SA mode
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">  <span class="delete"> SA mode</span> notification<span class="delete">s</span>, such as USE_TRANSPORT_MODE or USE_AGGFRAG
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   notification, such as USE_TRANSPORT_MODE or USE_AGGFRAG<span class="insert"> [RFC9347], in</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">  <span class="delete"> [RFC9347], in</span> the same request.  <span class="delete">As </span>BEET mode is currently specified
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   the same request.  BEET mode is currently specified<span class="insert"> only in terms of</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   only in terms of Tunnel mode Security Association and Traffic
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Tunnel mode Security Association and Traffic Selector semantics
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   Selector semantics [I-D.ietf-ipsecme-rfc7402-beet-update], its
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   [I-D.ietf-ipsecme-rfc7402-beet-update], so its interaction with these
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   interaction with these other modes is not defined.
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   other modes is not defined.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   If a responder nonetheless receives a request containing the
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   The initiator MUST delete the Child SA, using an INFORMATIONAL
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   USE_BEET_MODE notification together with one or more other Child SA
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   exchange with a Delete payload as specified in [RFC7296], if the
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   mode notifications, it MUST select at most one of these
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   response omits USE_BEET_MODE and Tunnel mode is unacceptable to the
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   notifications, or none of them -- in which case the Child SA is
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   initiator, or if the response includes USE_BEET_MODE together with
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   established in Tunnel mode -- and include only that single
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   any other Child SA mode notification.  In the second case the
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   notification, if any, in its response.
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   initiator cannot tell which mode the responder selected, so the
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   response is invalid.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   If, contrary to the above, the response includes the USE_BEET_MODE
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   The initiator can decide this as soon as it processes the response.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   notification together with any other Child SA mode notification, the
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   response is ambiguous as to which mode the responder has selected;
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   the initiator MUST treat the response as invalid and MUST delete the
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   Child SA.  In either case -- whether the responder omitted
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   USE_BEET_MODE (resulting in Tunnel mode, as described above) or
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   returned such an ambiguous response -- the initiator can determine
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   acceptability immediately upon processing the response.  It MAY
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   therefore delete the Child SA without first installing it.
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">  <span class="insert"> It MAY</span> therefore delete the Child SA without first installing it.<span class="insert">  An</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   initiator that is required to delete the Child SA MUST NOT send
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   traffic on it and MUST discard any inbound traffic received on it
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   until it is deleted.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">2.1.  Traffic Selectors
+</td>
+        <td>&nbsp;</td>
+        <td class="right">2.1.  Traffic Selectors
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   A BEET mode Security Association binds the Child SA to a single,
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   A BEET mode Security Association binds the Child SA to a single,
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   fixed pair of inner addresses for its lifetime
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   fixed pair of inner addresses for its lifetime
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   [I-D.ietf-ipsecme-rfc7402-beet-update].  This is in contrast to
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   [I-D.ietf-ipsecme-rfc7402-beet-update].  This is in contrast to
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Tunnel mode, where the Traffic Selectors negotiate address ranges and
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Tunnel mode, where the Traffic Selectors negotiate address ranges and
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   the inner addresses of any given packet may be any pair of addresses
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   the inner addresses of any given packet may be any pair of addresses
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   within those ranges.  For this reason, the Traffic Selectors (TSi and
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   within those ranges.  For this reason, the Traffic Selectors (TSi and
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   TSr) of a Child SA negotiated with the USE_BEET_MODE notification
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   TSr) of a Child SA negotiated with the USE_BEET_MODE notification
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   MUST each specify, after narrowing if applicable, a single IP address
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   MUST each specify, after narrowing if applicable, a single IP address
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   -- that is, a Starting Address equal to the Ending Address
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   -- that is, a Starting Address equal to the Ending Address
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   (equivalent to a /32 or /128 prefix), as defined in Section 3.13.1 of
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   (equivalent to a /32 or /128 prefix), as defined in Section 3.13.1 of
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   [RFC7296] -- which become the inner addresses bound to the Child SA.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   [RFC7296] -- which become the inner addresses bound to the Child SA.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   The initiator MAY propose TSi and TSr that already each specify a
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   The initiator MAY propose TSi and TSr that already each specify a
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   single IP address, or MAY propose broader Traffic Selectors and rely
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   single IP address, or MAY propose broader Traffic Selectors and rely
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   on the responder to narrow them, as described in Section 2.9 of
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   on the responder to narrow them, as described in Section 2.9 of
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   [RFC7296].  If the responder selects USE_BEET_MODE, the TSi and TSr
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   [RFC7296].  If the responder selects USE_BEET_MODE, the TSi and TSr
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   returned in its response MUST each specify a single IP address,
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   returned in its response MUST each specify a single IP address,
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   regardless of how the corresponding Traffic Selectors were proposed
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   regardless of how the corresponding Traffic Selectors were proposed
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   in the request.  If the proposed Traffic Selectors cannot be narrowed
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   in the request.  If the proposed Traffic Selectors cannot be narrowed
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   to a single address acceptable to the responder&#x27;s policy, the
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   to a single address acceptable to the responder&#x27;s policy, the
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   responder MUST NOT include the USE_BEET_MODE notification in its
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   responder MUST NOT include the USE_BEET_MODE notification in its
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   response, resulting in Tunnel mode (or NO_PROPOSAL_CHOSEN, per the
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   response, resulting in Tunnel mode (or NO_PROPOSAL_CHOSEN, per the
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   responder&#x27;s policy as described above).
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   responder&#x27;s policy as described above).
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   The initiator MUST verify that, when the response includes the
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   The initiator MUST verify that, when the response includes the
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   USE_BEET_MODE notification, the TSi and TSr returned in the response
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   USE_BEET_MODE notification, the TSi and TSr returned in the response
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   each specify a single IP address.  If they do not, the response is
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   each specify a single IP address.  If they do not, the response is
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   invalid; as with an ambiguous USE_BEET_MODE response described above,
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   invalid and the initiator MUST delete the Child SA, as described in
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   the initiator MUST delete the Child SA.
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Section 2.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   A MOBIKE [RFC4555] address update for the IKE SA and its Child SAs
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   A MOBIKE [RFC4555] address update for the IKE SA and its Child SAs
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   changes only the outer addresses used to reach the peer.  The TSi and
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   changes only the outer addresses used to reach the peer.  The TSi and
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   TSr of a BEET mode Child SA, and the inner addresses they represent,
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   TSr of a BEET mode Child SA, and the inner addresses they represent,
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   are unaffected by such an update and MUST NOT be renegotiated as part
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   are unaffected by such an update and MUST NOT be renegotiated as part
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   of it.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   of it.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">2.2.  USE_BEET_MODE Notify Message Payload
+</td>
+        <td>&nbsp;</td>
+        <td class="right">2.2.  USE_BEET_MODE Notify Message Payload
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">&nbsp;</td>
+        <td>&nbsp;</td>
+        <td class="right">&nbsp;</td>
+      </tr>
+      <tr id="context-3">
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-3">
+           <small>Skipping</small>
+          </a>
+        </th>
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-3">
+           <small>Skipping</small>
+          </a>
+        </th>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">3.  IANA Considerations
+</td>
+        <td>&nbsp;</td>
+        <td class="right">3.  IANA Considerations
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   This document defines a new Notify Message Status Type, to be added
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   This document defines a new Notify Message Status Type, to be added
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   to the &quot;Notify Message Status Types&quot; registry [STATUSNOTIFY].
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   to the &quot;Notify Message Status Types&quot; registry [STATUSNOTIFY].
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Value   Notify Message Status Type     Reference
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Value   Notify Message Status Type     Reference
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   -----   ---------------------------    ---------------
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   -----   ---------------------------    ---------------
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   [TBD1]   USE_BEET_MODE                  [this document]
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   [TBD1]   USE_BEET_MODE                  [this document]
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">4.  Security Considerations
+</td>
+        <td>&nbsp;</td>
+        <td class="right">4.  Security Considerations
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   This document defines only the IKEv2 negotiation of BEET mode.  The
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   This document defines only the IKEv2 negotiation of BEET mode.  The
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   security properties of BEET mode itself are discussed in
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   security properties of BEET mode itself are discussed in
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   [I-D.ietf-ipsecme-rfc7402-beet-update].  This section follows the
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   [I-D.ietf-ipsecme-rfc7402-beet-update].  This section follows the
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   guidelines of [RFC3552].
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   guidelines of [RFC3552].
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   There are no known new vulnerabilities that the addition of the BEET
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   There are no known new vulnerabilities that the addition of the BEET
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   mode to IKEv2 would create.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   mode to IKEv2 would create.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   An initiator whose USE_BEET_MODE request repeatedly results in a
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   An initiator whose USE_BEET_MODE request repeatedly results in a
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   response it must reject, as described in Section 2,<span class="delete"> SHOULD NOT retry</span>
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   response it must reject, as described in Section 2<span class="insert"> or Section 2.1</span>,
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   the request indefinitely, to avoid Child SA creation and deletion
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   SHOULD limit the number of retries and back off between them, to
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   churn with that peer.
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   avoid Child SA creation and deletion churn with that peer.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Falling back to Tunnel mode when USE_BEET_MODE is not negotiated is
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Falling back to Tunnel mode when USE_BEET_MODE is not negotiated is
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   functionally complete in most deployments, at the cost of the header-
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   functionally complete in most deployments, at the cost of the header-
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   compression and address-mapping optimizations BEET mode provides.  In
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   compression and address-mapping optimizations BEET mode provides.  In
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   some use cases, however -- such as Host Identity Protocol (HIP)
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   some use cases, however -- such as Host Identity Protocol (HIP)
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   deployments [RFC7401] that rely on these address mappings -- the
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   deployments [RFC7401] that rely on these address mappings -- the
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   fallback may result in a loss of functionality beyond these
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   fallback may result in a loss of functionality beyond these
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   optimizations.  Whether such a loss is acceptable for a given
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   optimizations.  Whether such a loss is acceptable for a given
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">&nbsp;</td>
+        <td>&nbsp;</td>
+        <td class="right">&nbsp;</td>
+      </tr>
+      <tr id="context-4">
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-4">
+           <small>Skipping</small>
+          </a>
+        </th>
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-4">
+           <small>Skipping</small>
+          </a>
+        </th>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   exist.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   exist.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   According to [RFC7942], &quot;this will allow reviewers and working groups
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   According to [RFC7942], &quot;this will allow reviewers and working groups
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   to assign due consideration to documents that have the benefit of
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   to assign due consideration to documents that have the benefit of
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   running code, which may serve as evidence of valuable experimentation
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   running code, which may serve as evidence of valuable experimentation
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   and feedback that have made the implemented protocols more mature.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   and feedback that have made the implemented protocols more mature.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   It is up to the individual working groups to use this information as
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   It is up to the individual working groups to use this information as
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   they see fit&quot;.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   they see fit&quot;.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Authors are requested to add a note to the RFC Editor at the top of
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Authors are requested to add a note to the RFC Editor at the top of
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   this section, advising the Editor to remove the entire section before
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   this section, advising the Editor to remove the entire section before
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   publication, as well as the reference to [RFC7942].
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   publication, as well as the reference to [RFC7942].
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">5.1.  Linux XFRM
+</td>
+        <td>&nbsp;</td>
+        <td class="right">5.1.  Linux XFRM
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Linux
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Linux
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Organization:  Linux kernel Project
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Organization:  Linux kernel Project
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Name:  Linux Kernel https://www.kernel.org/
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Name:  Linux Kernel https://www.kernel.org/
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">&nbsp;</td>
+        <td>&nbsp;</td>
+        <td class="right">&nbsp;</td>
+      </tr>
+      <tr id="context-5">
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-5">
+           <small>Skipping</small>
+          </a>
+        </th>
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-5">
+           <small>Skipping</small>
+          </a>
+        </th>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">      in 2006.  Does not support IPv4 fragments yet.  IPv6 fragments
+</td>
+        <td>&nbsp;</td>
+        <td class="right">      in 2006.  Does not support IPv4 fragments yet.  IPv6 fragments
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">      appear to work.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">      appear to work.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Licensing:  GPLv2
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Licensing:  GPLv2
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Implementation experience:  strongSwan uses a private Notify Message
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Implementation experience:  strongSwan uses a private Notify Message
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">      Status Type USE_BEET_MODE (40961) for IKE.  As far as we know BEET
+</td>
+        <td>&nbsp;</td>
+        <td class="right">      Status Type USE_BEET_MODE (40961) for IKE.  As far as we know BEET
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">      is widely used.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">      is widely used.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Contact:  Tobias Brunner tobias@strongswan.org
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Contact:  Tobias Brunner tobias@strongswan.org
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">6.  Acknowledgments
+</td>
+        <td>&nbsp;</td>
+        <td class="right">6.  Acknowledgments
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   We extend our sincere gratitude to the authors and contributors who
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   We extend our sincere gratitude to the authors and contributors who
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   contributed to the standardization of BEET mode.  Their insights and
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   contributed to the standardization of BEET mode.  Their insights and
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   dedication have significantly influenced our work, as well as their
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   dedication have significantly influenced our work, as well as their
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   contributions to the implementation of BEET mode many years ago.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   contributions to the implementation of BEET mode many years ago.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   The authors thank Derrell Piper for the Security Directorate early
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   review and Valery Smyslov for his feedback.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">7.  Normative References
+</td>
+        <td>&nbsp;</td>
+        <td class="right">7.  Normative References
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   [I-D.ietf-ipsecme-rfc7402-beet-update]
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   [I-D.ietf-ipsecme-rfc7402-beet-update]
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">              Moskowitz, R., Laari, P., Melen, J., Antony, A., and A.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">              Moskowitz, R., Laari, P., Melen, J., Antony, A., and A.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">              Gurtov, &quot;A Bound End-to-End Tunnel (BEET) mode for ESP&quot;,
+</td>
+        <td>&nbsp;</td>
+        <td class="right">              Gurtov, &quot;A Bound End-to-End Tunnel (BEET) mode for ESP&quot;,
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">              Work in Progress, Internet-Draft, draft-ietf-ipsecme-
+</td>
+        <td>&nbsp;</td>
+        <td class="right">              Work in Progress, Internet-Draft, draft-ietf-ipsecme-
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">              rfc7402-beet-update-00, 16 November 2026,
+</td>
+        <td>&nbsp;</td>
+        <td class="right">              rfc7402-beet-update-00, 16 November 2026,
 </td>
       </tr>
       </tbody>
